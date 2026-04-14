@@ -90,29 +90,20 @@ function TimerPill({ node, nowMs }) {
   //   if (hours > 0) return `${hours}h`;
   //   return `${minutes}m`;
 
-
-  // Total elapsed seconds
   const live = computeLiveDuration(node, nowMs);
 
-  // ===== Seconds progress inside current minute =====
-  const secondsInMinute = ((live % 60) + 60) % 60;
-  const secondsProgress = secondsInMinute / 60;
+  const secondsProgress = (live % 60) / 60;
 
-  // ===== Minutes progress inside current hour =====
-  const minutesInHour = Math.floor((live % 3600) / 60);
-  const minutesProgress = minutesInHour / 60;
+  const minutesProgress = (live % 3600) / 3600;
 
-  // Only animate rings when timer is active
   const showSecondsRing = Boolean(node?.isActive);
 
-  // ===== Center label =====
   const label = (() => {
     const totalSeconds = Math.max(0, live);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = Math.floor((totalSeconds % 3600) / 60);
 
-    // Keep label short because pill is only 40px
-    if (hours > 0) return `${hours}h:${minutes}m`;
+    if (hours > 0) return `${hours}:${minutes}h`;
 
     return `${minutes}m`;
   })();
