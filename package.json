@@ -1,0 +1,73 @@
+{
+  "name": "ticktrack-electron",
+  "version": "1.0.0",
+  "description": "Modern BumbleBee desktop timer built with Electron, React, and Tailwind.",
+  "main": "main.js",
+  "scripts": {
+    "dev:renderer": "vite",
+    "dev": "concurrently \"npm:dev:renderer\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer",
+    "start": "electron .",
+    "package": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --dir",
+    "dist": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder"
+  },
+  "dependencies": {
+    "flatpickr": "^4.6.13",
+    "lucide-react": "^1.8.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-flatpickr": "^4.0.11",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^10.1.0",
+    "electron": "^26.0.0",
+    "electron-builder": "^24.7.0",
+    "postcss": "^8.4.36",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.4.0",
+    "wait-on": "^7.0.1"
+  },
+  "build": {
+    "appId": "com.bumblebee.electron",
+    "productName": "BumbleBee",
+    "forceCodeSigning": false,
+    "win": {
+      "forceCodeSigning": false,
+      "sign": null,
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false,
+      "signDlls": false,
+      "target": [
+        "nsis"
+      ]
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/dist/**/*",
+      "node_modules/**/*",
+      "database/**/*",
+      "utils/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  },
+  "keywords": [
+    "electron",
+    "timer",
+    "task-tracker",
+    "jira",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT"
+}
